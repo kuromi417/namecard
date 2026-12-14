@@ -453,8 +453,8 @@
           {
             title: '전화 걸기',
             link: {
-              mobileWebUrl: 'tel:010-2536-0599',
-              webUrl: 'tel:010-2536-0599',
+              mobileWebUrl: 'https://blueart-card.netlify.app/?call=1',
+              webUrl: 'https://blueart-card.netlify.app/?call=1',
             },
           },
         ],
@@ -501,6 +501,9 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
+
+      if (window.location.search.includes('call=1')) {
+        window.location.href = 'tel:010-2536-0599';}
     }
   </script>
 </body>
