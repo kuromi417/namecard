@@ -432,18 +432,33 @@
       Kakao.Share.sendDefault({
         objectType: 'feed',
         content: {
-            title: '(주)블루아트컴퍼니 대표 곽경애',
-            description: '20년 전통의 행복한 교육·문화·예술 콘텐츠 및 행사 퍼포먼스 전문 기업',
-            imageUrl: 'https://blueart-card.netlify.app/images/or-card.png?v=3',
-            imageWidth: 1200,
-            imageHeight: 630,
-            link: {
-            mobileWebUrl: 'https://blueart-card.netlify.app',
-            webUrl: 'https://blueart-card.netlify.app',
-            },
+          title: '(주)블루아트컴퍼니 대표 곽경애',
+          description: '20년 전통의 행복한 교육·문화·예술 콘텐츠 및 행사 퍼포먼스 전문 기업',
+          imageUrl: 'https://blueart-card.netlify.app/images/or-card.png?v=3',
+          imageWidth: 1200,
+          imageHeight: 630, 
+          link: {
+            mobileWebUrl: 'https://blueart-card.netlify.app/',
+            webUrl: 'https://blueart-card.netlify.app/',
+          },
         },
-        buttonTitle: '명함 자세히 보기', // ← buttons 배열 대신 이 한 줄만 써도 기본 버튼이 뜹니다!
-        });
+        buttons: [
+          {
+            title: '명함 자세히 보기',
+            link: {
+              mobileWebUrl: 'https://blueart-card.netlify.app/',
+              webUrl: 'https://blueart-card.netlify.app/',
+            },
+          },
+          {
+            title: '전화 걸기',
+            link: {
+              mobileWebUrl: 'tel:010-2536-0599',
+              webUrl: 'tel:010-2536-0599',
+            },
+          },
+        ],
+      });
     }
 
     function showToast(msg) {
@@ -486,9 +501,6 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-
-      if (window.location.search.includes('call=1')) {
-        window.location.href = 'tel:010-2536-0599';}
     }
   </script>
 </body>
