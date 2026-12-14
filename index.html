@@ -6,13 +6,15 @@
   <title>(주)블루아트컴퍼니 | 대표 곽경애</title>
 
   <!-- 카카오톡/SNS 링크 미리보기 (OG 태그) -->
-  <!-- Netlify 배포 후 본인 도메인 주소로 변경해주세요 -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://blueart-card.netlify.app/">
   <meta property="og:title" content="(주)블루아트컴퍼니 대표 곽경애">
   <meta property="og:description" content="20년 전통의 행복한 교육·문화·예술 콘텐츠 및 행사 퍼포먼스 전문 기업">
   <meta property="og:image" content="https://blueart-card.netlify.app/images/or-card.png?v=2">
   <link rel="icon" href="./favicon.ico">
+
+  <!-- 카카오 JavaScript SDK -->
+  <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" crossorigin="anonymous"></script>
 
   <style>
     :root {
@@ -152,7 +154,7 @@
       background: #e2e8f0;
     }
 
-    /* 연락처 저장 버튼 */
+    /* 연락처 저장 & 카톡 공유 버튼 */
     .save-btn {
       width: 100%;
       padding: 15px;
@@ -163,10 +165,27 @@
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      margin-bottom: 20px;
+      margin-bottom: 10px;
     }
 
     .save-btn:active {
+      opacity: 0.9;
+    }
+
+    .kakao-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: #fee500;
+      color: #191919;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+
+    .kakao-btn:active {
       opacity: 0.9;
     }
 
@@ -340,6 +359,11 @@
         + 휴대폰에 연락처 저장하기
       </button>
 
+      <!-- 카카오톡 공유하기 -->
+      <button type="button" class="kakao-btn" onclick="shareKakao()">
+        💬 카카오톡으로 명함 보내기
+      </button>
+
       <!-- 연락처 상세 -->
       <div class="contact-info">
         <div class="info-row">
@@ -394,6 +418,47 @@
   <div id="toast" class="toast"></div>
 
   <script>
+    // 카카오 JavaScript SDK 초기화
+    if (window.Kakao && !Kakao.isInitialized()) {
+      Kakao.init('7581dc80446d5c794c89e2b27ee272fc');
+    }
+
+    function shareKakao() {
+      if (!window.Kakao || !Kakao.isInitialized()) {
+        showToast('카카오 공유 기능을 불러오는 중입니다.');
+        return;
+      }
+
+      Kakao.Share.sendDefault({
+        objectType: 'feed',
+        content: {
+          title: '(주)블루아트컴퍼니 대표 곽경애',
+          description: '20년 전통의 행복한 교육·문화·예술 콘텐츠 및 행사 퍼포먼스 전문 기업',
+          imageUrl: 'https://blueart-card.netlify.app/images/or-card.png?v=2',
+          link: {
+            mobileWebUrl: 'https://blueart-card.netlify.app/',
+            webUrl: 'https://blueart-card.netlify.app/',
+          },
+        },
+        buttons: [
+          {
+            title: '명함 자세히 보기',
+            link: {
+              mobileWebUrl: 'https://blueart-card.netlify.app/',
+              webUrl: 'https://blueart-card.netlify.app/',
+            },
+          },
+          {
+            title: '전화 걸기',
+            link: {
+              mobileWebUrl: 'tel:010-2536-0599',
+              webUrl: 'tel:010-2536-0599',
+            },
+          },
+        ],
+      });
+    }
+
     function showToast(msg) {
       const toast = document.getElementById('toast');
       toast.textContent = msg;
